@@ -9,6 +9,10 @@ import DiscountCalculator from "@/components/calculators/finance/DiscountCalcula
 import TipCalculator from "@/components/calculators/finance/TipCalculator";
 import RoiCalculator from "@/components/calculators/finance/RoiCalculator";
 import SalaryCalculator from "@/components/calculators/finance/SalaryCalculator";
+import RetirementCalculator from "@/components/calculators/finance/RetirementCalculator";
+import InflationCalculator from "@/components/calculators/finance/InflationCalculator";
+import BreakEvenCalculator from "@/components/calculators/finance/BreakEvenCalculator";
+import CreditCardPayoffCalculator from "@/components/calculators/finance/CreditCardPayoffCalculator";
 
 import BmiCalculator from "@/components/calculators/health/BmiCalculator";
 import BmrCalculator from "@/components/calculators/health/BmrCalculator";
@@ -17,6 +21,10 @@ import BodyFatCalculator from "@/components/calculators/health/BodyFatCalculator
 import IdealWeightCalculator from "@/components/calculators/health/IdealWeightCalculator";
 import AgeCalculator from "@/components/calculators/health/AgeCalculator";
 import PregnancyCalculator from "@/components/calculators/health/PregnancyCalculator";
+import SleepCalculator from "@/components/calculators/health/SleepCalculator";
+import WaterIntakeCalculator from "@/components/calculators/health/WaterIntakeCalculator";
+import MacroCalculator from "@/components/calculators/health/MacroCalculator";
+import HeartRateZoneCalculator from "@/components/calculators/health/HeartRateZoneCalculator";
 
 import PercentageCalculator from "@/components/calculators/math/PercentageCalculator";
 import AverageCalculator from "@/components/calculators/math/AverageCalculator";
@@ -24,6 +32,10 @@ import GcdLcmCalculator from "@/components/calculators/math/GcdLcmCalculator";
 import QuadraticCalculator from "@/components/calculators/math/QuadraticCalculator";
 import StandardDeviationCalculator from "@/components/calculators/math/StandardDeviationCalculator";
 import RatioCalculator from "@/components/calculators/math/RatioCalculator";
+import FactorialCalculator from "@/components/calculators/math/FactorialCalculator";
+import ScientificNotationCalculator from "@/components/calculators/math/ScientificNotationCalculator";
+import LogarithmCalculator from "@/components/calculators/math/LogarithmCalculator";
+import PermutationCombinationCalculator from "@/components/calculators/math/PermutationCombinationCalculator";
 
 import UnitConverter from "@/components/calculators/everyday/UnitConverter";
 import DateDifferenceCalculator from "@/components/calculators/everyday/DateDifferenceCalculator";
@@ -32,6 +44,10 @@ import CurrencyConverter from "@/components/calculators/everyday/CurrencyConvert
 import FuelCostCalculator from "@/components/calculators/everyday/FuelCostCalculator";
 import SpeedDistanceTimeCalculator from "@/components/calculators/everyday/SpeedDistanceTimeCalculator";
 import GpaCalculator from "@/components/calculators/everyday/GpaCalculator";
+import PaceCalculator from "@/components/calculators/everyday/PaceCalculator";
+import TypingSpeedCalculator from "@/components/calculators/everyday/TypingSpeedCalculator";
+import AreaCalculator from "@/components/calculators/everyday/AreaCalculator";
+import ElectricityBillCalculator from "@/components/calculators/everyday/ElectricityBillCalculator";
 
 export const calculators: CalculatorMeta[] = [
   // ───────────────────────── Finance ─────────────────────────
@@ -605,6 +621,319 @@ export const calculators: CalculatorMeta[] = [
       { q: "Does this match my school's exact GPA scale?", a: "This uses a standard 4.0 scale with common +/- adjustments. Some schools use slightly different scales, so check with your registrar for official calculations." },
     ],
     Component: GpaCalculator,
+  },
+
+  // ───────────────────────── NEW: Finance (continued) ─────────────────────────
+  {
+    slug: "retirement-calculator",
+    category: "finance",
+    title: "Retirement Calculator",
+    seoTitle: "Retirement Calculator - Savings & Income Projection",
+    description: "Project how much your retirement savings will grow and estimate your retirement income based on contributions, returns, and withdrawal rate.",
+    keywords: ["retirement calculator", "retirement savings calculator", "401k calculator"],
+    formula: ["Balance grows each month: balance = balance × (1 + monthlyReturn) + monthlyContribution.", "Retirement income = Final balance × Safe withdrawal rate (e.g. 4%)."],
+    howTo: [
+      "Enter your current age and target retirement age.",
+      "Enter your current savings balance and planned monthly contribution.",
+      "Set your expected annual investment return and safe withdrawal rate.",
+      "View your projected nest egg and estimated annual/monthly retirement income.",
+    ],
+    faq: [
+      { q: "What is the 4% rule?", a: "The 4% rule is a guideline suggesting that retirees can withdraw 4% of their portfolio in the first year of retirement, adjusting for inflation annually, with a high probability of not outliving their money over 30 years." },
+      { q: "Are the projections guaranteed?", a: "No — this assumes a constant annual return, which doesn't reflect real-world market volatility. Use this as a planning tool and consult a financial advisor." },
+    ],
+    Component: RetirementCalculator,
+  },
+  {
+    slug: "inflation-calculator",
+    category: "finance",
+    title: "Inflation Calculator",
+    seoTitle: "Inflation Calculator - Future Purchasing Power Estimator",
+    description: "See how inflation erodes purchasing power over time and what today's money will be worth in the future.",
+    keywords: ["inflation calculator", "purchasing power calculator", "future value of money"],
+    formula: ["Future cost = Current amount × (1 + inflation rate)^years", "Purchasing power = Current amount / (1 + inflation rate)^years"],
+    howTo: [
+      "Enter a current dollar amount.",
+      "Enter the expected annual inflation rate.",
+      "Enter the number of years into the future.",
+      "View how much more that item will cost and what your money will feel like in today's terms.",
+    ],
+    faq: [
+      { q: "What is a typical inflation rate?", a: "Historically, many developed economies have averaged 2-3% annual inflation, though rates can vary significantly year to year." },
+    ],
+    Component: InflationCalculator,
+  },
+  {
+    slug: "break-even-calculator",
+    category: "finance",
+    title: "Break-Even Calculator",
+    seoTitle: "Break-Even Calculator - Find Your Break-Even Point",
+    description: "Calculate how many units you need to sell to cover your fixed and variable costs and start making a profit.",
+    keywords: ["break even calculator", "break even analysis", "contribution margin calculator"],
+    formula: ["Break-even units = Fixed costs / (Price per unit − Variable cost per unit)", "Contribution margin = Price − Variable cost"],
+    howTo: [
+      "Enter your total fixed costs (rent, salaries, etc.).",
+      "Enter the selling price per unit.",
+      "Enter the variable cost per unit (materials, shipping, etc.).",
+      "View the break-even point in units and revenue.",
+    ],
+    faq: [
+      { q: "What are fixed vs. variable costs?", a: "Fixed costs stay the same regardless of output (rent, insurance). Variable costs change with production volume (materials, packaging, shipping per unit)." },
+    ],
+    Component: BreakEvenCalculator,
+  },
+  {
+    slug: "credit-card-payoff-calculator",
+    category: "finance",
+    title: "Credit Card Payoff Calculator",
+    seoTitle: "Credit Card Payoff Calculator - How Long to Pay Off Debt",
+    description: "Find out how long it will take to pay off your credit card balance and how much interest you'll pay.",
+    keywords: ["credit card payoff calculator", "debt payoff calculator", "credit card interest calculator"],
+    formula: ["Each month: interest = balance × (APR/12), then balance = balance + interest − payment.", "Repeat until balance reaches zero."],
+    howTo: [
+      "Enter your current credit card balance.",
+      "Enter the annual interest rate (APR) on your card.",
+      "Enter how much you plan to pay each month.",
+      "View the payoff timeline and total interest cost.",
+    ],
+    faq: [
+      { q: "What if my payment is less than the monthly interest?", a: "Your balance will never decrease — you'll need to increase your monthly payment above the amount of interest accruing each month." },
+      { q: "How can I pay off credit card debt faster?", a: "Pay more than the minimum, consider balance transfer cards with lower APR, and avoid adding new charges while paying down the balance." },
+    ],
+    Component: CreditCardPayoffCalculator,
+  },
+
+  // ───────────────────────── NEW: Health (continued) ─────────────────────────
+  {
+    slug: "sleep-calculator",
+    category: "health",
+    title: "Sleep Cycle Calculator",
+    seoTitle: "Sleep Calculator - Find the Best Bedtime & Wake Time",
+    description: "Calculate your ideal bedtime or wake-up time based on 90-minute sleep cycles to wake feeling refreshed.",
+    keywords: ["sleep calculator", "sleep cycle calculator", "bedtime calculator"],
+    formula: ["Sleep cycle ≈ 90 minutes. Ideal sleep = 4-6 complete cycles (6-9 hours).", "Bedtime = Wake time − (cycles × 90 min) − 15 min fall-asleep time."],
+    howTo: [
+      "Choose whether you want to find your ideal bedtime or wake-up time.",
+      "Enter the time you know (wake time or bedtime) in 24-hour format.",
+      "View recommended times for 4, 5, and 6 sleep cycles.",
+    ],
+    faq: [
+      { q: "Why do I feel groggy some mornings?", a: "Waking in the middle of a sleep cycle (especially deep sleep) can cause grogginess. Timing your alarm to the end of a cycle — which this calculator helps with — can help you wake more alert." },
+      { q: "Is 6 hours of sleep enough?", a: "Most adults need 7-9 hours. While 4-5 cycles (6-7.5 hours) may work for some, consistently sleeping less than 7 hours is associated with health risks. Consult a healthcare provider for personalized advice." },
+    ],
+    Component: SleepCalculator,
+  },
+  {
+    slug: "water-intake-calculator",
+    category: "health",
+    title: "Water Intake Calculator",
+    seoTitle: "Water Intake Calculator - Daily Hydration Needs",
+    description: "Calculate how much water you should drink per day based on your weight, activity level, and climate.",
+    keywords: ["water intake calculator", "hydration calculator", "daily water calculator"],
+    formula: ["Base intake ≈ 35ml per kg of body weight.", "Adjusted for activity level (0.9x to 1.5x) and climate (0.9x to 1.3x)."],
+    howTo: [
+      "Enter your body weight in kilograms.",
+      "Select your typical daily activity level.",
+      "Select your climate.",
+      "View your recommended daily water intake in liters, cups, and fluid ounces.",
+    ],
+    faq: [
+      { q: "Does coffee count toward water intake?", a: "Moderate coffee/tea consumption does contribute to hydration, though water and non-caffeinated beverages are preferable for the bulk of your intake." },
+      { q: "Are these recommendations personalized?", a: "This is a general estimate. Individual needs vary based on health conditions, medications, pregnancy, and other factors. Consult a healthcare provider for personalized hydration advice." },
+    ],
+    Component: WaterIntakeCalculator,
+  },
+  {
+    slug: "macro-calculator",
+    category: "health",
+    title: "Macro Calculator",
+    seoTitle: "Macro Calculator - Daily Protein, Carbs & Fat Targets",
+    description: "Calculate your ideal daily macronutrient targets (protein, carbs, and fat) based on your body stats, activity, and goals.",
+    keywords: ["macro calculator", "macronutrient calculator", "protein calculator", "iifym calculator"],
+    formula: ["Calories from Mifflin-St Jeor BMR × activity factor, adjusted for goal.", "Macros split by chosen ratio: Protein/Carbs = calories × ratio / 4; Fat = calories × ratio / 9."],
+    howTo: [
+      "Enter your sex, age, height, weight, and activity level.",
+      "Choose your goal (lose, maintain, or gain weight).",
+      "Choose a macro split style (balanced, low-carb, high-protein, or keto).",
+      "View your daily calorie and macronutrient targets in grams.",
+    ],
+    faq: [
+      { q: "What is IIFYM?", a: "IIFYM (If It Fits Your Macros) is a flexible dieting approach where you track macronutrient grams rather than restricting specific foods, allowing dietary freedom within your targets." },
+      { q: "Should I adjust macros on rest days?", a: "Some people slightly reduce carbs on rest days and increase them on training days. For most people starting out, consistent daily macros are simpler and effective." },
+    ],
+    Component: MacroCalculator,
+  },
+  {
+    slug: "heart-rate-zone-calculator",
+    category: "health",
+    title: "Heart Rate Zone Calculator",
+    seoTitle: "Heart Rate Zone Calculator - Training Zones by Age & Resting HR",
+    description: "Calculate your five heart rate training zones using the Karvonen method for more effective cardio workouts.",
+    keywords: ["heart rate zone calculator", "training zone calculator", "karvonen formula calculator"],
+    formula: ["Max HR = 220 − age.", "Heart rate reserve (HRR) = Max HR − Resting HR.", "Zone target = HRR × zone percentage + Resting HR (Karvonen method)."],
+    howTo: [
+      "Enter your age.",
+      "Enter your resting heart rate (measure first thing in the morning).",
+      "View your estimated max heart rate and five personalized training zones.",
+    ],
+    faq: [
+      { q: "Why use the Karvonen method instead of simple percentages?", a: "The Karvonen method factors in your resting heart rate, making zones more personalized than simply taking a percentage of max HR. It's especially useful for people with unusually high or low resting heart rates." },
+      { q: "Which zone should I train in?", a: "Zone 2 (fat burn) is ideal for building aerobic endurance. Zone 3-4 (cardio/threshold) improves cardiovascular fitness. Zone 5 is for short, intense intervals. A mix of zones is recommended for overall fitness." },
+    ],
+    Component: HeartRateZoneCalculator,
+  },
+
+  // ───────────────────────── NEW: Math (continued) ─────────────────────────
+  {
+    slug: "factorial-calculator",
+    category: "math",
+    title: "Factorial Calculator",
+    seoTitle: "Factorial Calculator - Calculate n! Instantly",
+    description: "Calculate the factorial of any number (n!) along with related permutations and combinations.",
+    keywords: ["factorial calculator", "n factorial calculator", "permutations and combinations"],
+    formula: ["n! = n × (n−1) × (n−2) × … × 2 × 1", "0! = 1 by definition."],
+    howTo: [
+      "Enter a non-negative integer (0 to 170).",
+      "View the factorial, plus a sample permutation and combination calculation.",
+    ],
+    faq: [
+      { q: "Why is the max 170?", a: "JavaScript's floating-point numbers can't precisely represent values larger than 170! (which exceeds Number.MAX_VALUE). For larger factorials, specialized big-integer libraries are needed." },
+      { q: "What is 0! (zero factorial)?", a: "0! = 1 by definition. This convention is consistent with combinatorial identities like C(n,0) = 1." },
+    ],
+    Component: FactorialCalculator,
+  },
+  {
+    slug: "scientific-notation-calculator",
+    category: "math",
+    title: "Scientific Notation Converter",
+    seoTitle: "Scientific Notation Calculator - Convert Numbers to Scientific & Engineering Notation",
+    description: "Convert any number to scientific notation, E notation, and engineering notation instantly.",
+    keywords: ["scientific notation calculator", "scientific notation converter", "engineering notation"],
+    formula: ["Scientific notation: a × 10^n, where 1 ≤ |a| < 10.", "Engineering notation: a × 10^n, where n is a multiple of 3."],
+    howTo: [
+      "Enter any number (including decimals and very large/small numbers).",
+      "View the number expressed in scientific notation, E notation, and engineering notation.",
+    ],
+    faq: [
+      { q: "What is E notation?", a: "E notation (e.g. 1.23e+5) is a compact way to write scientific notation in computer programs and calculators, where 'e' means '× 10 to the power of'." },
+    ],
+    Component: ScientificNotationCalculator,
+  },
+  {
+    slug: "logarithm-calculator",
+    category: "math",
+    title: "Logarithm Calculator",
+    seoTitle: "Logarithm Calculator - Log Base N, ln, log₁₀, log₂",
+    description: "Calculate the logarithm of any positive number for any base, plus natural log (ln), log base 10, and log base 2.",
+    keywords: ["logarithm calculator", "log calculator", "natural log calculator", "log base 2"],
+    formula: ["log_b(x) = ln(x) / ln(b)", "ln(x) = log_e(x), where e ≈ 2.71828"],
+    howTo: [
+      "Enter the value (x) you want to take the logarithm of.",
+      "Enter the base (b) for your logarithm.",
+      "View the result for your custom base, plus ln, log₁₀, and log₂.",
+    ],
+    faq: [
+      { q: "What is a natural logarithm?", a: "The natural logarithm (ln) uses the mathematical constant e ≈ 2.71828 as its base. It appears naturally in calculus, compound interest, and exponential growth/decay." },
+    ],
+    Component: LogarithmCalculator,
+  },
+  {
+    slug: "permutation-combination-calculator",
+    category: "math",
+    title: "Permutation & Combination Calculator",
+    seoTitle: "Permutation and Combination Calculator - nPr and nCr",
+    description: "Calculate the number of permutations (nPr) and combinations (nCr) for choosing r items from n items.",
+    keywords: ["permutation calculator", "combination calculator", "nPr nCr calculator"],
+    formula: ["P(n,r) = n! / (n−r)! — order matters", "C(n,r) = n! / [r! × (n−r)!] — order doesn't matter"],
+    howTo: [
+      "Enter the total number of items (n).",
+      "Enter how many items you're choosing (r).",
+      "View the number of permutations (order matters) and combinations (order doesn't matter).",
+    ],
+    faq: [
+      { q: "When do I use permutations vs. combinations?", a: "Use permutations when the order of selection matters (e.g. ranking, passwords, arrangements). Use combinations when order doesn't matter (e.g. choosing a committee, lottery numbers)." },
+    ],
+    Component: PermutationCombinationCalculator,
+  },
+
+  // ───────────────────────── NEW: Everyday (continued) ─────────────────────────
+  {
+    slug: "pace-calculator",
+    category: "everyday",
+    title: "Running Pace Calculator",
+    seoTitle: "Pace Calculator - Running Pace, Speed & Finish Time",
+    description: "Calculate your running pace, finish time, or distance from the other two values — for any race or training run.",
+    keywords: ["pace calculator", "running pace calculator", "race time calculator"],
+    formula: ["Pace = Time / Distance", "Time = Distance × Pace", "Speed = Distance / Time"],
+    howTo: [
+      "Choose what you want to solve for: pace, time, or distance.",
+      "Select your preferred unit (km or miles).",
+      "Enter the known values.",
+      "View your calculated pace, finish time, or distance.",
+    ],
+    faq: [
+      { q: "What is a good running pace for beginners?", a: "A comfortable conversational pace is typically 6:00-7:30 min/km (10:00-12:00 min/mile) for new runners. The best pace is one you can sustain while building endurance." },
+    ],
+    Component: PaceCalculator,
+  },
+  {
+    slug: "typing-speed-calculator",
+    category: "everyday",
+    title: "Typing Speed Test",
+    seoTitle: "Typing Speed Test - Check Your WPM & Accuracy",
+    description: "Test your typing speed in words per minute (WPM) and measure your accuracy with a quick typing challenge.",
+    keywords: ["typing speed test", "wpm test", "typing test online", "words per minute test"],
+    formula: ["WPM = Total words typed / Time in minutes.", "Accuracy = Correct characters / Total characters × 100%."],
+    howTo: [
+      "Read the sample text displayed on screen.",
+      "Start typing it as fast and accurately as you can in the text box.",
+      "When you reach the end of the text, your WPM, accuracy, and time are displayed.",
+      "Click 'Try again' to retake the test.",
+    ],
+    faq: [
+      { q: "What is a good typing speed?", a: "The average typing speed is around 40-45 WPM. Professional typists average 65-75 WPM, and fast typists can exceed 100 WPM." },
+      { q: "How can I improve my typing speed?", a: "Practice regularly, learn proper finger placement (touch typing), avoid looking at the keyboard, and focus on accuracy first — speed follows naturally." },
+    ],
+    Component: TypingSpeedCalculator,
+  },
+  {
+    slug: "area-calculator",
+    category: "everyday",
+    title: "Area & Perimeter Calculator",
+    seoTitle: "Area Calculator - Rectangle, Circle, Triangle & More Shapes",
+    description: "Calculate the area and perimeter of common shapes: rectangle, square, circle, triangle, trapezoid, and ellipse.",
+    keywords: ["area calculator", "perimeter calculator", "circle area calculator", "triangle area calculator"],
+    formula: ["Rectangle: A = length × width", "Circle: A = πr²", "Triangle: A = ½ × base × height", "Trapezoid: A = ½(base1 + base2) × height"],
+    howTo: [
+      "Select a shape from the dropdown.",
+      "Enter the required dimensions.",
+      "View the area and perimeter/circumference.",
+    ],
+    faq: [
+      { q: "What units does this use?", a: "The calculator is unit-agnostic — enter dimensions in any consistent unit (cm, meters, feet, etc.) and the result will be in the corresponding square units for area and linear units for perimeter." },
+    ],
+    Component: AreaCalculator,
+  },
+  {
+    slug: "electricity-bill-calculator",
+    category: "everyday",
+    title: "Electricity Cost Calculator",
+    seoTitle: "Electricity Bill Calculator - Appliance Energy Cost Estimator",
+    description: "Estimate how much an appliance costs to run based on its wattage, hours of use, and your electricity rate.",
+    keywords: ["electricity cost calculator", "energy cost calculator", "electricity bill calculator", "kwh calculator"],
+    formula: ["Energy (kWh) = Watts × Hours × Days / 1000", "Cost = kWh × Rate per kWh"],
+    howTo: [
+      "Enter the appliance's power consumption in watts (check the label or manual).",
+      "Enter how many hours per day you use it.",
+      "Enter the number of days.",
+      "Enter your electricity rate (found on your utility bill).",
+      "View the total energy used and cost.",
+    ],
+    faq: [
+      { q: "Where do I find my electricity rate?", a: "Check your utility bill — it's usually listed as a cost per kWh (kilowatt-hour). In the US, average residential rates are around $0.10-$0.16/kWh, but vary significantly by state and provider." },
+      { q: "How can I reduce my electricity bill?", a: "Use energy-efficient appliances (look for Energy Star ratings), unplug devices when not in use, switch to LED bulbs, and adjust thermostat settings." },
+    ],
+    Component: ElectricityBillCalculator,
   },
 ];
 
